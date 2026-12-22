@@ -1,14 +1,16 @@
 # Nexora Technologies — Secure Enterprise Network
 
-A Cisco Packet Tracer enterprise LAN simulation demonstrating department-based network segmentation, inter-VLAN routing, core network services, secure device management, and guest access restrictions.
+A hands-on Cisco Packet Tracer enterprise LAN project focused on network segmentation, inter-VLAN routing, essential network services, secure device administration, and guest access control.
+
+This project was built as a learning exercise to design, configure, test, and document a small enterprise-style network. It demonstrates the practical application of VLANs, 802.1Q trunking, router-on-a-stick, DHCP, DNS, SSH, switch port security, and extended ACLs.
 
 ## Actual Cisco Packet Tracer implementation
 
-The screenshot below is the actual Cisco Packet Tracer workspace captured during the manual build of this lab. It shows the implemented device layout and cabling in Packet Tracer, providing visual evidence of the hands-on simulation.
+The screenshot below shows the Packet Tracer workspace used during the implementation. It provides a view of the device layout and physical/logical cabling in the simulation.
 
 ![Actual Cisco Packet Tracer workspace — Nexora enterprise network](screenshots/01-packet-tracer-workspace.png)
 
-*Figure 1. Actual Packet Tracer workspace captured during implementation.*
+*Figure 1. Cisco Packet Tracer workspace.*
 
 ## Network topology
 
@@ -31,13 +33,13 @@ Server0 uses the static address 192.168.50.10/24. Switch management addresses ar
 
 ## Implemented features
 
-- Six VLANs with 802.1Q trunk links.
-- Router-on-a-stick inter-VLAN routing.
-- DHCP pools on Server0 with DHCP relay on client VLANs.
-- DNS record `www.nexora.local` and an HTTP intranet page.
-- SSHv2 remote management for the router and both switches.
-- Sticky MAC port security on access ports, with one MAC address allowed per port and violation mode set to `restrict`.
-- Guest ACL allowing DHCP, DNS, and HTTP access to Server0 while blocking access to internal VLANs.
+- **VLAN segmentation:** Six VLANs separate administrative, IT, employee, guest, server, and management traffic.
+- **Trunking and routing:** 802.1Q trunk links and router-on-a-stick provide inter-VLAN connectivity.
+- **DHCP:** Server0 provides DHCP pools, with DHCP relay configured on the router for client VLANs.
+- **DNS and HTTP:** The `www.nexora.local` record resolves to the internal server, which hosts a Nexora intranet page.
+- **Secure administration:** SSHv2 is configured for remote management of the router and both switches.
+- **Switch port security:** Sticky MAC learning, a one-MAC limit, and `restrict` violation mode are configured on selected access ports.
+- **Guest access control:** An extended ACL permits DHCP, DNS, and HTTP access to Server0 while denying guest access to selected internal networks.
 
 ## Validation highlights
 
@@ -48,11 +50,14 @@ Server0 uses the static address 192.168.50.10/24. Switch management addresses ar
 - Guest PC4 was blocked from the tested Admin and IT endpoints and successfully opened the permitted internal website.
 - Admin PC0 successfully pinged IT PC1 (4/4 replies, 0% loss).
 
-## Project files
+These are selected lab validation results, not a claim of exhaustive security testing.
+
+## Project structure
 
 ```text
 Nexora-Secure-Enterprise-Network/
 ├── README.md
+├── LICENSE
 ├── packet-tracer/
 │   └── Nexora_Secure_Enterprise_Network.pkt
 ├── screenshots/
@@ -83,9 +88,9 @@ Nexora-Secure-Enterprise-Network/
     └── 05-testing-and-validation.md
 ```
 
-## Screenshot evidence
+## Documentation and evidence
 
-The [screenshots folder](screenshots/) contains the implementation and verification evidence in a numbered sequence. The [documentation folder](documentation/) contains the detailed architecture, addressing, services, security, and testing notes.
+The [screenshots folder](screenshots/) contains implementation and verification evidence in a numbered sequence. The [documentation folder](documentation/) contains the detailed architecture, addressing, services, security, and testing notes.
 
 ## Scope and limitations
 
@@ -93,4 +98,8 @@ This is an internal Packet Tracer lab simulation, not a production deployment. N
 
 ## Security note
 
-Before making this repository public, rotate the SSH credentials on all three devices, save the updated Packet Tracer file, and inspect it for embedded credentials or private keys. Do not publish reusable passwords or private keys.
+This repository is intended for learning and demonstration. Any credentials configured in the Packet Tracer lab must be treated as public demo credentials once the repository is public: do not reuse them on real devices or accounts. Do not add real passwords, API tokens, private keys, or personal data to the repository or its commit history.
+
+## License
+
+Released under the [MIT License](LICENSE).
