@@ -2,6 +2,14 @@
 
 A Cisco Packet Tracer enterprise LAN simulation demonstrating department-based network segmentation, inter-VLAN routing, core network services, secure device management, and guest access restrictions.
 
+## Actual Cisco Packet Tracer implementation
+
+The screenshot below is the actual Cisco Packet Tracer workspace captured during the manual build of this lab. It shows the implemented device layout and cabling in Packet Tracer, providing visual evidence of the hands-on simulation.
+
+![Actual Cisco Packet Tracer workspace — Nexora enterprise network](screenshots/01-packet-tracer-workspace.png)
+
+*Figure 1. Actual Packet Tracer workspace captured during implementation.*
+
 ## Network topology
 
 ![Nexora enterprise network topology](diagrams/network-topology.png)
