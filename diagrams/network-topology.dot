@@ -1,0 +1,13 @@
+digraph Nexora {
+  graph [rankdir=TB, bgcolor="white", label="NEXORA TECHNOLOGIES | SECURE ENTERPRISE NETWORK", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#2563eb"];
+  R1 [label="Nexora-R1\nCisco 2911 Router\nRouter-on-a-Stick"];
+  S1 [label="Nexora-SW1\nCisco 2960-24TT"];
+  S2 [label="Nexora-SW2\nCisco 2960-24TT"];
+  R1 -> S1 [dir=none, label="802.1Q trunk | Gi0/0 ↔ Gi0/1"];
+  S1 -> S2 [dir=none, label="802.1Q trunk | Gi0/2 ↔ Gi0/1"];
+  subgraph cluster_s1 { label="SW1 ACCESS"; PC0 [label="PC0 | ADMIN VLAN 10"]; PC1 [label="PC1 | IT VLAN 20"]; PC2 [label="PC2 | EMPLOYEES VLAN 30"]; PC3 [label="PC3 | EMPLOYEES VLAN 30"]; }
+  subgraph cluster_s2 { label="SW2 ACCESS"; PC4 [label="PC4 | GUEST VLAN 40"]; PC5 [label="PC5 | GUEST VLAN 40"]; PC6 [label="PC6 | MANAGEMENT VLAN 99"]; PC7 [label="PC7 | EMPLOYEES VLAN 30"]; SV [label="Server0 | SERVERS VLAN 50 | 192.168.50.10"]; }
+  S1 -> PC0 [dir=none,label="Fa0/1"]; S1 -> PC1 [dir=none,label="Fa0/2"]; S1 -> PC2 [dir=none,label="Fa0/3"]; S1 -> PC3 [dir=none,label="Fa0/4"];
+  S2 -> PC4 [dir=none,label="Fa0/1"]; S2 -> PC5 [dir=none,label="Fa0/2"]; S2 -> PC6 [dir=none,label="Fa0/3"]; S2 -> PC7 [dir=none,label="Fa0/4"]; S2 -> SV [dir=none,label="Fa0/5"];
+}
